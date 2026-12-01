@@ -6,9 +6,44 @@
 <h1 align="center">STOPKA MURGLIN</h1>
 <div style="text-align: center;">
     <b>Gdańsk, 30-10-2026</b>
+    <br><br>
+    
+    <script src="https://www.stats4u.net/s4u.js" data-id="3288124438" data-style="3306" async></script>
+    
+    <br>
+    
+    <a href="https://www.stats4u.net/live/3288124438" target="_blank">Statystyki odwiedzin</a>
+</div>
+    
+<div id="ksiega-gosci" style="border:1px solid #999; padding:8px; margin-top:10px; text-align:left; font-family:sans-serif; font-size:13px;">
+  <b>Księga gości</b><br>
+  <input type="text" id="kg-nick" placeholder="Twój nick" style="margin:4px 0; padding:3px;">
+  <input type="text" id="kg-tekst" placeholder="Wpisz wiadomość..." style="margin:4px 0; padding:3px; width:220px;">
+  <button type="button" onclick="dodajWpisKG()">Dodaj wpis</button>
+  <ul id="kg-lista" style="margin:6px 0 0 18px; padding:0;"></ul>
 </div>
 
-
+<script>
+(function() {
+  const klucz = 'ksiega_gosci_murglin';
+  function pokazWpisy() {
+    const lista = document.getElementById('kg-lista');
+    const dane = JSON.parse(localStorage.getItem(klucz) || '[]');
+    lista.innerHTML = dane.map(w => `<li><b>${w.nick}:</b> ${w.tekst}</li>`).join('');
+  }
+  window.dodajWpisKG = function() {
+    const nick = document.getElementById('kg-nick').value.trim() || 'Anonim';
+    const tekst = document.getElementById('kg-tekst').value.trim();
+    if (!tekst) return;
+    const dane = JSON.parse(localStorage.getItem(klucz) || '[]');
+    dane.unshift({ nick, tekst });
+    localStorage.setItem(klucz, JSON.stringify(dane));
+    document.getElementById('kg-tekst').value = '';
+    pokazWpisy();
+  };
+  pokazWpisy();
+})();
+</script>
 
 </body> 
-</html> 
+</html>
